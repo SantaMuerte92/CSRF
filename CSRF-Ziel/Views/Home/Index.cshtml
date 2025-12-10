@@ -1,0 +1,42 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Überweisung";
+}
+
+<h1>Überweisung</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="FormData.SourceAccount" class="form-label">Meine Kontonummer</label>
+        <input asp-for="FormData.SourceAccount" class="form-control" />
+        <span class="text-danger" asp-validation-for="FormData.SourceAccount"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FormData.TargetAccount" class="form-label">Kontonummer des Empfängers</label>
+        <input asp-for="FormData.TargetAccount" class="form-control" />
+        <span class="text-danger" asp-validation-for="FormData.TargetAccount"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FormData.Amount" class="form-label">Betrag</label>
+        <input asp-for="FormData.Amount" class="form-control" />
+        <span class="text-danger" asp-validation-for="FormData.Amount"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Absenden</button>
+
+    <div class="mt-2">
+        <span class="text-danger" asp-validation-summary="ModelOnly"></span>
+    </div>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
+{
+    <div class="alert alert-success mt-3">@Model.SuccessMessage</div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
